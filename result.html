@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+</head>
+
+<body>
+
+{% if result == "UNSAFE" %}
+<div style="background:red;color:white;padding:15px;">
+{% else %}
+<div style="background:green;color:white;padding:15px;">
+{% endif %}
+
+<h2>Result: {{ result }}</h2>
+<p>Location: {{ lat }}, {{ lon }}</p>
+
+</div>
+
+<h3>Nearby Crimes</h3>
+
+<table border="1">
+<tr>
+<th>District</th>
+<th>Crime</th>
+<th>Lat</th>
+<th>Lon</th>
+</tr>
+
+{% for c in crimes %}
+<tr>
+<td>{{ c['district'] }}</td>
+<td>{{ c['crime_type'] }}</td>
+<td>{{ c['latitude'] }}</td>
+<td>{{ c['longitude'] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<h3>Map</h3>
+<iframe src="/static/crime_hotspot_map.html" width="100%" height="400"></iframe>
+
+<br><br>
+<a href="/select">Back</a>
+
+</body>
+</html>

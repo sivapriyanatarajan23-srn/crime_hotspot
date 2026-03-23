@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+
+<style>
+body {
+    background:#0f0f0f;
+    color:white;
+    font-family:Arial;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th, td {
+    padding:10px;
+    border:1px solid #444;
+    text-align:center;
+}
+
+th {
+    background:red;
+}
+
+.safe {
+    color:lightgreen;
+}
+
+.unsafe {
+    color:red;
+}
+</style>
+
+</head>
+<body>
+
+<h2>📍 Area Safety Result</h2>
+
+<h3 class="{{ 'unsafe' if result=='UNSAFE' else 'safe' }}">
+    🚨 Status: {{result}}
+</h3>
+
+<p>Latitude: {{lat}} | Longitude: {{lon}}</p>
+
+<h3>🔍 Nearby Crime Details (Top 10)</h3>
+
+<table>
+<tr>
+    <th>District</th>
+    <th>Crime Type</th>
+    <th>Distance</th>
+</tr>
+
+{% for c in crimes %}
+<tr>
+    <td>{{c.district}}</td>
+    <td>{{c.crime_type}}</td>
+    <td>{{ "%.4f"|format(c.distance) }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+
+<iframe src="/map" width="100%" height="500"></iframe>
+
+</body>
+</html>
